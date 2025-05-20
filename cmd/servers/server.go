@@ -48,7 +48,7 @@ func Server1() {
 	mux.HandleFunc("POST /wallet", Auth(getWallet))
 
 	//запуск сервера
-	log.Fatal(http.ListenAndServeTLS(":8443", "cert.pem", "key.pem", mux))
+	log.Fatal(http.ListenAndServeTLS("0.0.0.0:8443", "cert.pem", "key.pem", mux))
 }
 
 var (
@@ -246,7 +246,7 @@ func getWallet(w http.ResponseWriter, r *http.Request, userId int) {
 			return
 		}
 	}
-	dataWallet.Wallet.Id = importData.Idwallet;
+	dataWallet.Wallet.Id = importData.Idwallet
 
 	//кодируем в json и отправляем клиенту
 	jsonBytes, err := json.Marshal(dataWallet)
